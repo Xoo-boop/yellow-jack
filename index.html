@@ -202,7 +202,7 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
 <style>
 .sheet{padding:0;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);gap:0;overflow:hidden}
 .sheet::before{z-index:2}
-.sheet .pic{position:relative;min-height:430px;margin:0}
+.sheet .pic{position:relative;min-height:380px;margin:0}
 .sheet .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 24%}
 .sheet .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(30,19,9,.96)),linear-gradient(0deg,rgba(10,6,3,.55),transparent 40%)}
 .sheet .pic.empty{display:grid;place-items:center;color:var(--muted);font-style:italic;text-align:center;padding:24px;background:repeating-linear-gradient(135deg,rgba(255,190,90,.05) 0 14px,transparent 14px 28px);border-right:1px dashed rgba(255,190,90,.3)}
@@ -211,45 +211,43 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
 .role{justify-self:start;font:700 12.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:6px 11px 5px;border-radius:3px}
 .sheet .name{font:400 clamp(30px,3.8vw,48px)/1 var(--sign);text-transform:none;letter-spacing:.02em;color:#ffe9c2;text-shadow:0 0 26px rgba(255,165,50,.3)}
 .sheet .name.todo{font:italic 400 22px/1.2 var(--body);color:var(--muted);text-shadow:none}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:10px;padding-top:22px;border-top:1px solid rgba(255,190,90,.22)}
-.facts>div{display:grid;gap:14px;align-content:start;padding-right:36px}
-.facts>div+div{border-left:1px solid rgba(255,190,90,.22);padding:0 0 0 36px}
-.facts h4{margin:0;font:400 21px/1 var(--sign);color:var(--accent)}
-.facts dl{margin:0;display:grid;gap:14px}
+.shead{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.shead>div:first-child{display:grid;gap:12px;justify-items:start}
+.toggle{display:flex;gap:6px}
+.toggle .pick{min-width:64px;text-align:center;font:400 19px/1 var(--sign);letter-spacing:.04em;padding:10px 16px 9px}
+.toggle .pick:hover{transform:none}
+.facts{display:grid;gap:18px;padding-top:22px;border-top:1px solid rgba(255,190,90,.22)}
+.facts dl{margin:0}
+.quick{display:flex;flex-wrap:wrap;gap:14px 42px}
+.long{display:grid;gap:14px}
 .facts dt{font:600 12px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .facts dd{margin:0;font-weight:500;line-height:1.45}
 .idline{font-size:14.500px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
 .facts dd.todo{font-style:italic;color:var(--muted);opacity:.7;font-weight:400}
 @media (max-width:820px){.sheet{grid-template-columns:1fr}.sheet .pic{min-height:300px}.sheet .pic::after{background:linear-gradient(0deg,rgba(30,19,9,.96),transparent 50%)}.sheet .pic.empty{border-right:0;border-bottom:1px dashed rgba(255,190,90,.3);min-height:140px}.sheet .body{padding:26px 24px 30px}}
-@media (max-width:560px){.facts{grid-template-columns:1fr}.facts>div{padding:0}.facts>div+div{border-left:0;border-top:1px solid rgba(255,190,90,.22);padding:20px 0 0;margin-top:20px}}
 </style>
 <section class="slide has-bg" data-name="patron" data-n="1"><img class="bgph" src="facade.jpg" alt="" style="--pos:30% 40%"><div class="in">
   <div class="head"><span class="num">1</span><h2>Le patron</h2></div>
-  <div class="card sheet">
+  <div class="card sheet" data-tabs>
     <figure class="pic"><img src="patron.jpg" alt="Ice Jones, le patron, bras croisés devant le bar, chapeau de cow-boy et chemise blanche" style="object-position:42% 20%"></figure>
     <div class="body">
-      <span class="role">Patron</span>
-      <h3 class="name">Ice Jones</h3>
-      <div class="facts">
-        <div>
-          <h4>HRP</h4>
-          <dl>
-            <div><dt>Prénom</dt><dd>R.</dd></div>
-            <div><dt>Âge</dt><dd>23 ans</dd></div>
-            <div><dt>Disponibilités</dt><dd>En jeu tous les jours à partir de 19 h. Sur Discord tout le temps.</dd></div>
-            <div><dt>Expérience RP</dt><dd>Patron du Yellow Jack sur Vision WL.<br>Patron du label sur New West WL.</dd></div>
-            <div><dt>Motivations</dt><dd>Redonner vie au Yellow Jack et en faire le point de ralliement du nord, où tout le monde se retrouve pour se détendre entre amis. Je m'y investirai chaque jour.</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h4>RP</h4>
-          <dl>
-            <div><dt>Âge</dt><dd>25 ans</dd></div>
-            <div><dt>Origines</dt><dd>Afro-américain</dd></div>
-            <div><dt>Parcours</dt><dd>Jeune de quartier, il traîne avec ses amis puis monte un club de moto.</dd></div>
-            <div><dt>Ambition pour le bar</dt><dd>Que ce bar soit l'endroit où tout le monde peut se rassembler et profiter sans prise de tête, avec énormément d'événements : moto, soirées à thème et autres.</dd></div>
-          </dl>
-        </div>
+      <div class="shead">
+        <div><span class="role">Patron</span><h3 class="name">Ice Jones</h3></div>
+        <div class="toggle" role="tablist" aria-label="Fiche RP ou HRP"><button class="pick" role="tab" data-tab="rp" aria-selected="true">RP</button><button class="pick" role="tab" data-tab="hrp">HRP</button></div>
+      </div>
+      <div class="facts panel on" data-panel="rp">
+        <dl class="quick"><div><dt>Âge</dt><dd>25 ans</dd></div><div><dt>Origines</dt><dd>Afro-américain</dd></div></dl>
+        <dl class="long">
+          <div><dt>Parcours</dt><dd>Jeune de quartier, il traîne avec ses amis puis monte un club de moto.</dd></div>
+          <div><dt>Ambition pour le bar</dt><dd>Que ce bar soit l'endroit où tout le monde peut se rassembler et profiter sans prise de tête, avec énormément d'événements : moto, soirées à thème et autres.</dd></div>
+        </dl>
+      </div>
+      <div class="facts panel" data-panel="hrp">
+        <dl class="quick"><div><dt>Prénom</dt><dd>R.</dd></div><div><dt>Âge</dt><dd>23 ans</dd></div><div><dt>Disponibilités</dt><dd>En jeu tous les jours à partir de 19 h. Sur Discord tout le temps.</dd></div></dl>
+        <dl class="long">
+          <div><dt>Expérience RP</dt><dd>Patron du Yellow Jack sur Vision WL.<br>Patron du label sur New West WL.</dd></div>
+          <div><dt>Motivations</dt><dd>Redonner vie au Yellow Jack et en faire le point de ralliement du nord, où tout le monde se retrouve pour se détendre entre amis. Je m'y investirai chaque jour.</dd></div>
+        </dl>
       </div>
     </div>
   </div>
@@ -257,32 +255,27 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
 
 <section class="slide has-bg" data-name="copatron" data-n="2"><img class="bgph" src="facade.jpg" alt="" style="--pos:85% 85%"><div class="in">
   <div class="head"><span class="num">2</span><h2>La co-patronne</h2></div>
-  <div class="card sheet">
+  <div class="card sheet" data-tabs>
     <figure class="pic"><img src="copatronne.jpg" alt="Savannah Saint Clair, la co-patronne, derrière le comptoir du Yellow Jack, chapeau de paille et bras croisés"></figure>
     <div class="body">
-      <span class="role">Co-patronne</span>
-      <h3 class="name">Savannah Saint Clair</h3>
-      <div class="facts">
-        <div>
-          <h4>HRP</h4>
-          <dl>
-            <div><dt>Pseudo Discord</dt><dd>EsperanzZza<br><span class="idline">ID : 530833313015922688</span></dd></div>
-            <div><dt>Âge</dt><dd>30 ans</dd></div>
-            <div><dt>Disponibilités</dt><dd>Aléatoires, mais surtout le soir et la nuit.</dd></div>
-            <div><dt>Expérience RP</dt><dd>3 ans de RP, avec énormément d'heures. De nombreux projets illégaux sur Grandline FA en tant que lead et co-lead, un projet en tant que lead sur Vizu, élève sur Harmonia School WL, Grandline WL, et quelques projets illégaux en tant que membre sur SkyFA.</dd></div>
-            <div><dt>Expérience de gestion</dt><dd>Patronne du Golden Pub sur Grandline FA pendant 8 mois, et co-patronne du Sakura Café sur Grandline FA pendant 3 mois, les deux en étant en illégal en même temps.</dd></div>
-            <div><dt>Motivations</dt><dd>Développer le côté civil de mon personnage pour en faire un personnage épanoui et donner du jeu aux civils du serveur. Ouvrir un endroit où tout le monde peut se rejoindre, le temps d'un instant, pour de nouvelles rencontres ou de jolies scènes. Un bar ouvert en permanence ou presque, c'est super important pour la vie d'un serveur, et comme j'ai toujours aimé être derrière le comptoir et dans sa gestion, ce sera avec grand plaisir !</dd></div>
-          </dl>
-        </div>
-        <div>
-          <h4>RP</h4>
-          <dl>
-            <div><dt>Âge</dt><dd>26 ans</dd></div>
-            <div><dt>Origines</dt><dd>Née à Paleto, Blaine County</dd></div>
-            <div><dt>Parcours</dt><dd>Savannah a toujours erré de petit boulot en petit boulot à Blaine County en essayant de trouver sa place, ce qui n'a pas toujours été facile en tant que femme de couleur. Aujourd'hui, elle souhaite voler de ses propres ailes et créer enfin sa propre place, avec l'aide de son ami Ice, en espérant offrir aux autres la chance qu'elle n'a pas toujours eue : s'épanouir dans un travail qui leur plaît.</dd></div>
-            <div><dt>Ambition pour le bar</dt><dd>Faire du Yellow Jack un bar de référence à Blaine County et au-delà, où chacun peut venir boire un verre, qu'il fasse partie de quelque chose ou non.</dd></div>
-          </dl>
-        </div>
+      <div class="shead">
+        <div><span class="role">Co-patronne</span><h3 class="name">Savannah Saint Clair</h3></div>
+        <div class="toggle" role="tablist" aria-label="Fiche RP ou HRP"><button class="pick" role="tab" data-tab="rp" aria-selected="true">RP</button><button class="pick" role="tab" data-tab="hrp">HRP</button></div>
+      </div>
+      <div class="facts panel on" data-panel="rp">
+        <dl class="quick"><div><dt>Âge</dt><dd>26 ans</dd></div><div><dt>Origines</dt><dd>Née à Paleto, Blaine County</dd></div></dl>
+        <dl class="long">
+          <div><dt>Parcours</dt><dd>Savannah a toujours erré de petit boulot en petit boulot à Blaine County en essayant de trouver sa place, ce qui n'a pas toujours été facile en tant que femme de couleur. Aujourd'hui, elle souhaite voler de ses propres ailes et créer enfin sa propre place, avec l'aide de son ami Ice, en espérant offrir aux autres la chance qu'elle n'a pas toujours eue : s'épanouir dans un travail qui leur plaît.</dd></div>
+          <div><dt>Ambition pour le bar</dt><dd>Faire du Yellow Jack un bar de référence à Blaine County et au-delà, où chacun peut venir boire un verre, qu'il fasse partie de quelque chose ou non.</dd></div>
+        </dl>
+      </div>
+      <div class="facts panel" data-panel="hrp">
+        <dl class="quick"><div><dt>Pseudo Discord</dt><dd>EsperanzZza<br><span class="idline">ID : 530833313015922688</span></dd></div><div><dt>Âge</dt><dd>30 ans</dd></div><div><dt>Disponibilités</dt><dd>Aléatoires, mais surtout le soir et la nuit.</dd></div></dl>
+        <dl class="long">
+          <div><dt>Expérience RP</dt><dd>3 ans de RP, avec énormément d'heures. De nombreux projets illégaux sur Grandline FA en tant que lead et co-lead, un projet en tant que lead sur Vizu, élève sur Harmonia School WL, Grandline WL, et quelques projets illégaux en tant que membre sur SkyFA.</dd></div>
+          <div><dt>Expérience de gestion</dt><dd>Patronne du Golden Pub sur Grandline FA pendant 8 mois, et co-patronne du Sakura Café sur Grandline FA pendant 3 mois, les deux en étant en illégal en même temps.</dd></div>
+          <div><dt>Motivations</dt><dd>Développer le côté civil de mon personnage pour en faire un personnage épanoui et donner du jeu aux civils du serveur. Ouvrir un endroit où tout le monde peut se rejoindre, le temps d'un instant, pour de nouvelles rencontres ou de jolies scènes. Un bar ouvert en permanence ou presque, c'est super important pour la vie d'un serveur, et comme j'ai toujours aimé être derrière le comptoir et dans sa gestion, ce sera avec grand plaisir !</dd></div>
+        </dl>
       </div>
     </div>
   </div>
