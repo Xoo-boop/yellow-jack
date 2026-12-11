@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier de reprise Yellow Jack Inn</title>
+<meta name="claude:search" content="Dossier de reprise du Yellow Jack Inn, bar-restaurant roleplay de Sandy Shores, présenté comme un diaporama interactif de quinze écrans. L'accueil s'ouvre en plein écran sur la façade de nuit et chaque section commence par une photo du lieu. Fiches du patron et de la co-patronne, organigramme et événements cliquables, barre de progression segmentée ambrée. Ambiance nuit bleue et bois ambré, lettrage western.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Big+Shoulders+Display:wght@600;800&family=Rye&display=swap" rel="stylesheet">
+<style>
+/* Plan : la direction artistique vient des photos du lieu. Nuit bleu profond, bois éclairé à l'ambre, lettrage western de l'enseigne pour les titres. Chaque écran s'ouvre sur une photo ; la navigation reste la barre de progression segmentée. Thème sombre unique, par choix. */
+:root{color-scheme:dark;--bg:#060a10;--glass:rgba(27,18,10,.86);--ink:#f7efe0;--muted:#98a2ad;--line:rgba(255,205,140,.17);--accent:#ffb93a;--on-accent:#1a1002;--glow:rgba(255,170,50,.5);--ember:#ff7a2f;--ok:#6fe0a0;--sign:"Rye","Rockwell","Georgia",serif;
+--display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Zilla Slab","Rockwell",Georgia,serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17.5px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;max-width:64ch} ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.js body{overflow:hidden}
+.js .app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.top,.stage{min-width:0}
+.app{background:radial-gradient(70% 45% at 50% -8%,rgba(255,165,50,.10),transparent 65%),radial-gradient(60% 50% at 0% 100%,rgba(22,70,120,.22),transparent 70%),radial-gradient(50% 45% at 100% 100%,rgba(22,70,120,.14),transparent 70%)}
+.top{padding:16px 28px 6px;position:relative;z-index:6;display:grid;gap:8px}
+.toprow{display:flex;align-items:center;gap:18px}
+.brand{font:800 19px/1 var(--display);text-transform:uppercase;letter-spacing:.16em;color:var(--ink);display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo{height:58px;width:auto;flex:none;margin:-8px 0;filter:drop-shadow(0 0 10px rgba(255,170,50,.35))}
+.now{flex:1;min-width:0;font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:18px;border-left:1px solid var(--line)}
+.now b{font:600 16px/1 var(--display);color:var(--accent);margin-right:8px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.nav{display:flex;align-items:center;gap:10px}
+.pos{font:600 16px var(--display);font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.06em;min-width:56px;text-align:center}
+.navbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;transition:border-color .3s,box-shadow .3s,color .3s}
+.navbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.navbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);box-shadow:0 0 16px rgba(255,175,55,.3)}
+.navbtn:disabled{opacity:.3;cursor:default}
+.segs{display:flex;gap:6px}
+.seg{flex:1;min-width:0;height:28px;padding:0;border:0;background:none;position:relative}
+.seg::before,.seg::after{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:4px}
+.seg::before{background:rgba(255,255,255,.16);transition:background .3s}
+.seg:hover::before{background:rgba(255,255,255,.34)}
+.seg::after{background:var(--accent);box-shadow:0 0 8px var(--glow),0 0 22px rgba(255,175,55,.35);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.3,.8,.3,1),box-shadow .4s,background .4s}
+.segs[data-dir="back"] .seg::after{transform-origin:right}
+.seg.done::after,.seg[aria-selected="true"]::after{transform:scaleX(1)}
+.seg[aria-selected="true"]::after{background:linear-gradient(90deg,var(--accent),#fff7cf 50%,var(--accent));box-shadow:0 0 10px var(--accent),0 0 30px var(--glow),0 0 60px rgba(255,175,55,.3)}
+.lbl{position:absolute;top:26px;left:50%;transform:translate(-50%,-4px);white-space:nowrap;font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:4px;background:#1e140a;border:1px solid var(--line);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.seg:hover .lbl,.seg:focus-visible .lbl{opacity:1;transform:translate(-50%,0)}
+.seg:nth-child(-n+2) .lbl{left:0;transform:translate(0,-4px)}
+.seg:nth-child(-n+2):hover .lbl,.seg:nth-child(-n+2):focus-visible .lbl{transform:none}
+.seg:nth-last-child(-n+2) .lbl{left:auto;right:0;transform:translate(0,-4px)}
+.seg:nth-last-child(-n+2):hover .lbl,.seg:nth-last-child(-n+2):focus-visible .lbl{transform:none}
+@media (max-width:640px){.top{padding:12px 14px 4px}.segs{gap:4px}.brand{font-size:16px;letter-spacing:.1em}.pos{display:none}}
+</style>
+<div class="app">
+<header class="top">
+  <div class="toprow">
+    <span class="brand"><img class="logo" src="logo.png" alt="Yellow Jack"></span>
+    <span class="now" id="now" aria-live="polite">Accueil</span>
+    <div class="nav">
+      <button class="navbtn" id="full" type="button" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+      <button class="navbtn" id="prev" type="button" aria-label="Écran précédent"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+      <span class="pos" id="pos"></span>
+      <button class="navbtn" id="next" type="button" aria-label="Écran suivant"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+  <nav class="segs" role="tablist" id="tabs" aria-label="Progression dans le dossier">
+    <button class="seg" role="tab" data-go="accueil" data-label="Accueil" aria-label="Accueil" aria-selected="true"><span class="lbl">Accueil</span></button>
+    <button class="seg" role="tab" data-go="patron" data-label="Le patron" aria-label="1. Le patron"><span class="lbl">1. Le patron</span></button>
+    <button class="seg" role="tab" data-go="copatron" data-label="La co-patronne" aria-label="2. La co-patronne"><span class="lbl">2. La co-patronne</span></button>
+    <button class="seg" role="tab" data-go="presentation" data-label="Présentation" aria-label="3. Présentation"><span class="lbl">3. Présentation</span></button>
+    <button class="seg" role="tab" data-go="services" data-label="Nos services" aria-label="4. Nos services"><span class="lbl">4. Nos services</span></button>
+    <button class="seg" role="tab" data-go="organigramme" data-label="Organigramme" aria-label="5. Organigramme"><span class="lbl">5. Organigramme</span></button>
+    <button class="seg" role="tab" data-go="quotidien" data-label="Fonctionnement quotidien" aria-label="6. Fonctionnement quotidien"><span class="lbl">6. Fonctionnement quotidien</span></button>
+    <button class="seg" role="tab" data-go="recrutement" data-label="Recrutement" aria-label="7. Recrutement"><span class="lbl">7. Recrutement</span></button>
+    <button class="seg" role="tab" data-go="finances" data-label="Gestion financière" aria-label="8. Gestion financière"><span class="lbl">8. Gestion financière</span></button>
+    <button class="seg" role="tab" data-go="reglement" data-label="Règlement intérieur" aria-label="9. Règlement intérieur"><span class="lbl">9. Règlement intérieur</span></button>
+    <button class="seg" role="tab" data-go="evenements" data-label="Programme événementiel" aria-label="10. Programme événementiel"><span class="lbl">10. Programme événementiel</span></button>
+    <button class="seg" role="tab" data-go="partenariats" data-label="Partenariats" aria-label="11. Partenariats"><span class="lbl">11. Partenariats</span></button>
+    <button class="seg" role="tab" data-go="communication" data-label="Communication" aria-label="12. Communication"><span class="lbl">12. Communication</span></button>
+    <button class="seg" role="tab" data-go="objectifs" data-label="Objectifs" aria-label="13. Objectifs"><span class="lbl">13. Objectifs</span></button>
+    <button class="seg" role="tab" data-go="direction" data-label="Mot de la direction" aria-label="14. Mot de la direction"><span class="lbl">14. Mot de la direction</span></button>
+  </nav>
+</header>
+
+<style>
+.stage{position:relative;min-height:0}
+.js .stage{overflow:hidden}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.sweep{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.sweep::before{content:"";position:absolute;top:-30%;left:0;width:40%;height:160%;background:linear-gradient(100deg,transparent,rgba(255,220,110,.10) 30%,rgba(255,245,210,.22) 50%,rgba(255,220,110,.10) 70%,transparent);filter:blur(22px);transform:translateX(-170%) skewX(-16deg);opacity:0}
+.sweep.go::before{animation:sweepR 1s cubic-bezier(.3,.6,.3,1)}
+.sweep.go.back::before{animation:sweepL 1s cubic-bezier(.3,.6,.3,1)}
+@keyframes sweepR{0%{transform:translateX(-170%) skewX(-16deg);opacity:1}100%{transform:translateX(330%) skewX(-16deg);opacity:1}}
+@keyframes sweepL{0%{transform:translateX(330%) skewX(-16deg);opacity:1}100%{transform:translateX(-170%) skewX(-16deg);opacity:1}}
+
+.slide{position:relative;z-index:2}
+.slide.hero{min-height:78vh}
+.js .slide{display:none;height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.js .slide.on{display:flex;flex-direction:column}
+.in{margin:auto;width:100%;max-width:1080px;padding:40px 32px 48px;display:grid;gap:24px}
+.js .slide.on .in>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.js .slide.on .in>*:nth-child(2){animation-delay:.08s}
+.js .slide.on .in>*:nth-child(3){animation-delay:.16s}
+.js .slide.on .in>*:nth-child(4){animation-delay:.24s}
+.js .slide.on .in>*:nth-child(n+5){animation-delay:.32s}
+.stage[data-dir="back"] .slide.on .in>*{animation-name:riseBack}
+@keyframes rise{from{opacity:0;transform:translateX(34px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes riseBack{from{opacity:0;transform:translateX(-34px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:640px){.in{padding:26px 16px 34px;gap:20px}}
+
+.bgph{position:absolute;top:0;left:0;width:100%;height:min(56vh,480px);object-fit:cover;object-position:var(--pos,50% 50%);z-index:-1;pointer-events:none;opacity:.9;transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 28%,transparent);mask-image:linear-gradient(180deg,#000 28%,transparent)}
+.has-bg::after{content:"";position:absolute;top:0;left:0;width:100%;height:min(56vh,480px);z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(6,10,16,.82),rgba(6,10,16,.35) 55%,transparent 85%)}
+.has-bg .in{margin:0 auto auto;padding-top:clamp(64px,15vh,140px)}
+.has-bg .head{margin-bottom:8px}
+.js .slide.on .bgph{animation:reveal 1.3s cubic-bezier(.2,.7,.2,1) both,drift 16s ease-out both}
+@keyframes reveal{from{opacity:0;filter:brightness(1.8) saturate(1.3)}to{opacity:.9;filter:none}}
+@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1)}}
+.head{display:flex;gap:18px;align-items:center}
+.num{flex:none;min-width:58px;height:58px;padding:0 10px;display:grid;place-items:center;border:2px solid var(--accent);color:#fff3c2;font:800 32px/1 var(--display);border-radius:50%;font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px rgba(255,175,55,.08),0 0 24px rgba(255,175,55,.45),inset 0 0 16px rgba(255,175,55,.28);text-shadow:0 0 10px var(--accent)}
+h2{font:400 clamp(28px,4.4vw,54px)/1.05 var(--sign);letter-spacing:.02em;color:#ffe9c2;text-shadow:0 0 30px rgba(255,165,50,.35),0 3px 26px rgba(0,0,0,.9)}
+h2::after{content:"";display:block;width:96px;height:4px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,#fff,var(--accent) 30%);box-shadow:0 0 14px var(--glow),0 0 40px rgba(255,175,55,.3);transform-origin:left}
+.js .slide.on h2::after{animation:tube 1.1s .25s both}
+@keyframes tube{0%{transform:scaleX(0);opacity:0}30%{transform:scaleX(1);opacity:1}38%{opacity:.25}46%{opacity:1}54%{opacity:.4}62%,100%{opacity:1;transform:scaleX(1)}}
+h3{font:700 20px/1.15 var(--body);letter-spacing:.09em;color:#ffe9c2}
+.sub{font:400 22px/1.15 var(--sign);text-transform:none;letter-spacing:.02em;color:var(--accent);text-shadow:0 0 18px rgba(255,165,50,.3)}
+.lead{font-size:19px;font-weight:500}
+.prose{display:grid;gap:12px}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{position:relative;border:1px solid rgba(255,190,90,.34);border-radius:5px;padding:26px 26px 28px;display:grid;gap:14px;align-content:start;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 26px 60px -30px #000;transition:border-color .4s,box-shadow .4s,transform .4s;
+background:radial-gradient(340px circle at var(--cx,-999px) var(--cy,-999px),rgba(255,175,55,.14),transparent 62%),
+radial-gradient(circle at 9px 9px,rgba(255,205,130,.7) 0 1.5px,transparent 2.3px),radial-gradient(circle at calc(100% - 9px) 9px,rgba(255,205,130,.7) 0 1.5px,transparent 2.3px),radial-gradient(circle at 9px calc(100% - 9px),rgba(255,205,130,.7) 0 1.5px,transparent 2.3px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),rgba(255,205,130,.7) 0 1.5px,transparent 2.3px),
+repeating-linear-gradient(0deg,transparent 0 52px,rgba(0,0,0,.22) 52px 53px,rgba(255,200,130,.035) 53px 54px),
+linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,190,90,.16);pointer-events:none}
+.cols>.card:hover{transform:translateY(-4px);border-color:rgba(255,175,55,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 70px -26px #000,0 0 46px rgba(255,175,55,.16)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,175,55,.1);border:1px solid rgba(255,175,55,.35);color:var(--accent);box-shadow:0 0 22px rgba(255,175,55,.2)}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--glow))}
+.dots{display:grid;gap:8px}
+.dots li{padding-left:20px;position:relative}
+.dots li::before{content:"";position:absolute;left:2px;top:.56em;width:6px;height:6px;transform:rotate(45deg);background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid rgba(255,190,90,.3);background:var(--glass);border-radius:4px;padding:8px 16px;font-size:15px;font-weight:500;transition:border-color .3s,box-shadow .3s,color .3s}
+.chips li:hover{border-color:var(--accent);color:#fff3c2;box-shadow:0 0 20px rgba(255,175,55,.25)}
+.note{font-size:14.5px;color:var(--muted)}
+.tag{font:600 13px/1.2 var(--body);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.split{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+@media (max-width:720px){.split{grid-template-columns:1fr}}
+.pick{border:1px solid rgba(255,190,90,.28);background:var(--glass);border-radius:5px;padding:10px 15px;font-weight:600;font-size:15.5px;text-align:left;transition:background .3s,box-shadow .3s,border-color .3s,color .3s,transform .3s}
+.pick:hover{border-color:var(--accent);transform:translateX(2px)}
+.pick[aria-selected="true"]{background:linear-gradient(180deg,#ffd84d,var(--accent));border-color:#ffe07a;color:var(--on-accent);box-shadow:0 0 26px var(--glow),inset 0 1px 0 rgba(255,255,255,.6)}
+.panels{display:grid;gap:16px}
+.js .panel:not(.on){display:none}
+.js .panel.on{animation:lit .65s ease-out both}
+@keyframes lit{0%{opacity:0;transform:translateY(10px);filter:brightness(1.5)}100%{opacity:1;transform:none;filter:none}}
+</style>
+<div class="stage" id="stage">
+<canvas id="embers" aria-hidden="true"></canvas><div class="sweep" id="sweep"></div>
+
+<style>
+.hero{padding:0}
+.js .slide.hero.on{display:block;overflow:hidden}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 30%}
+.js .hero.on .bg{animation:lightson 2.2s linear both,drift 24s ease-out both}
+@keyframes lightson{0%,22%{filter:brightness(.12) saturate(.6)}26%{filter:brightness(1.15)}30%{filter:brightness(.3)}36%{filter:brightness(1.05)}40%{filter:brightness(.55)}48%,100%{filter:none}}
+.js .slide.hero.on .in>*{animation-delay:1s}
+.js .slide.hero.on .in>*:nth-child(2){animation-delay:1.15s}
+.js .slide.hero.on .in>*:nth-child(3){animation-delay:1.3s}
+.js .slide.hero.on .in>*:nth-child(4){animation-delay:1.45s}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,13,.97) 0%,rgba(5,8,13,.78) 20%,rgba(5,8,13,.1) 44%,transparent)}
+.hero .in{position:absolute;left:0;right:0;bottom:0;z-index:1;max-width:none;padding:0 clamp(18px,5vw,64px) clamp(26px,6vh,60px);gap:28px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.htext{display:grid;justify-items:start}
+.hlogo{width:clamp(190px,25vw,350px);height:auto;filter:drop-shadow(0 14px 34px rgba(0,0,0,.85)) drop-shadow(0 0 34px rgba(255,160,40,.3))}
+@media (max-width:720px){.hero .in{grid-template-columns:1fr}.hlogo{order:-1;width:150px}}
+.kicker{font:600 13.5px/1 var(--body);text-transform:uppercase;letter-spacing:.32em;color:var(--accent);display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.kicker::before{content:"";width:40px;height:1px;background:var(--accent)}
+.hero h1{font:400 clamp(34px,5.4vw,70px)/1 var(--sign);text-transform:none;letter-spacing:.01em;color:#fff1d2;text-shadow:0 0 26px rgba(255,165,50,.55),0 4px 40px rgba(0,0,0,.9)}
+.motto{margin-top:14px;font-size:clamp(17px,2vw,21px);font-style:italic;color:#e7dcc8}
+.cta{margin-top:20px;justify-self:start;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:13px 28px;font-weight:700;letter-spacing:.02em;box-shadow:0 0 26px rgba(255,175,55,.4);transition:box-shadow .3s,transform .3s}
+.cta:hover{box-shadow:0 0 46px var(--glow);transform:translateY(-2px)}
+@media (max-height:520px){.hero{min-height:420px}}
+</style>
+<section class="slide hero on" data-name="accueil">
+  <img class="bg" src="facade.jpg" alt="Façade en bois du Yellow Jack de nuit, avec l'inscription « Welcome to the Yellow Jack, since 1896 » éclairée par un projecteur">
+  <div class="in">
+    <div class="htext">
+    <span class="kicker">Yellow Jack Inn · Sandy Shores, Blaine County · Since 1896</span>
+    <h1>Dossier de reprise</h1>
+    <p class="motto">« Plus qu'un bar, une véritable famille. »</p>
+    <button class="cta" type="button" data-go="presentation">Ouvrir le dossier</button>
+    </div>
+    <img class="hlogo" src="logo.png" alt="Logo du Yellow Jack : enseigne en bois « Welcome to the Yellow Jack, since 1896 » surmontée d'un crâne de longhorn">
+  </div>
+</section>
+
+<style>
+.sheet{padding:0;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);gap:0;overflow:hidden}
+.sheet::before{z-index:2}
+.sheet .pic{position:relative;min-height:430px;margin:0}
+.sheet .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 24%}
+.sheet .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(30,19,9,.96)),linear-gradient(0deg,rgba(10,6,3,.55),transparent 40%)}
+.sheet .pic.empty{display:grid;place-items:center;color:var(--muted);font-style:italic;text-align:center;padding:24px;background:repeating-linear-gradient(135deg,rgba(255,190,90,.05) 0 14px,transparent 14px 28px);border-right:1px dashed rgba(255,190,90,.3)}
+.sheet .pic.empty::after{display:none}
+.sheet .body{padding:34px 40px 38px;display:grid;gap:16px;align-content:start}
+.role{justify-self:start;font:700 12.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:6px 11px 5px;border-radius:3px}
+.sheet .name{font:400 clamp(30px,3.8vw,48px)/1 var(--sign);text-transform:none;letter-spacing:.02em;color:#ffe9c2;text-shadow:0 0 26px rgba(255,165,50,.3)}
+.sheet .name.todo{font:italic 400 22px/1.2 var(--body);color:var(--muted);text-shadow:none}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:10px;padding-top:22px;border-top:1px solid rgba(255,190,90,.22)}
+.facts>div{display:grid;gap:14px;align-content:start;padding-right:36px}
+.facts>div+div{border-left:1px solid rgba(255,190,90,.22);padding:0 0 0 36px}
+.facts h4{margin:0;font:400 21px/1 var(--sign);color:var(--accent)}
+.facts dl{margin:0;display:grid;gap:14px}
+.facts dt{font:600 12px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.facts dd{margin:0;font-weight:500;line-height:1.45}
+.facts dd.todo{font-style:italic;color:var(--muted);opacity:.7;font-weight:400}
+@media (max-width:820px){.sheet{grid-template-columns:1fr}.sheet .pic{min-height:300px}.sheet .pic::after{background:linear-gradient(0deg,rgba(30,19,9,.96),transparent 50%)}.sheet .pic.empty{border-right:0;border-bottom:1px dashed rgba(255,190,90,.3);min-height:140px}.sheet .body{padding:26px 24px 30px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr}.facts>div{padding:0}.facts>div+div{border-left:0;border-top:1px solid rgba(255,190,90,.22);padding:20px 0 0;margin-top:20px}}
+</style>
+<section class="slide has-bg" data-name="patron" data-n="1"><img class="bgph" src="facade.jpg" alt="" style="--pos:30% 40%"><div class="in">
+  <div class="head"><span class="num">1</span><h2>Le patron</h2></div>
+  <div class="card sheet">
+    <figure class="pic"><img src="patron.jpg" alt="Ice Jones, le patron, bras croisés devant le bar, chapeau de cow-boy et chemise blanche" style="object-position:42% 20%"></figure>
+    <div class="body">
+      <span class="role">Patron</span>
+      <h3 class="name">Ice Jones</h3>
+      <div class="facts">
+        <div>
+          <h4>HRP</h4>
+          <dl>
+            <div><dt>Prénom</dt><dd>Rayan</dd></div>
+            <div><dt>Âge</dt><dd>23 ans</dd></div>
+            <div><dt>Disponibilités</dt><dd>En jeu tous les jours à partir de 19 h. Sur Discord tout le temps.</dd></div>
+            <div><dt>Expérience RP</dt><dd>Patron du Yellow sur Vision WL.<br>Patron du label sur New West WL.</dd></div>
+            <div><dt>Motivations</dt><dd>Redonner vie au Yellow Jack et en faire le point de ralliement du nord, où tout le monde se retrouve pour se détendre entre amis. Je m'y investirai chaque jour.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h4>RP</h4>
+          <dl>
+            <div><dt>Âge</dt><dd>25 ans</dd></div>
+            <div><dt>Origines</dt><dd>Afro-américain</dd></div>
+            <div><dt>Parcours</dt><dd>Jeune de quartier, il traîne avec ses amis puis monte un club de moto.</dd></div>
+            <div><dt>Ambition pour le bar</dt><dd>Que ce bar soit l'endroit où tout le monde peut se rassembler et profiter sans prise de tête, avec énormément d'événements : moto, soirées à thème et autres.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide has-bg" data-name="copatron" data-n="2"><img class="bgph" src="facade.jpg" alt="" style="--pos:85% 85%"><div class="in">
+  <div class="head"><span class="num">2</span><h2>La co-patronne</h2></div>
+  <div class="card sheet">
+    <figure class="pic"><img src="copatronne.jpg" alt="La co-patronne derrière le comptoir du Yellow Jack, chapeau de paille et bras croisés"></figure>
+    <div class="body">
+      <span class="role">Co-patronne</span>
+      <h3 class="name todo">Nom du personnage à compléter</h3>
+      <div class="facts">
+        <div>
+          <h4>HRP</h4>
+          <dl>
+            <div><dt>Prénom</dt><dd class="todo">À compléter</dd></div>
+            <div><dt>Âge</dt><dd class="todo">À compléter</dd></div>
+            <div><dt>Disponibilités</dt><dd class="todo">À compléter</dd></div>
+            <div><dt>Expérience RP</dt><dd class="todo">À compléter</dd></div>
+            <div><dt>Motivations</dt><dd class="todo">À compléter</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h4>RP</h4>
+          <dl>
+            <div><dt>Âge</dt><dd class="todo">À compléter</dd></div>
+            <div><dt>Origines</dt><dd class="todo">À compléter</dd></div>
+            <div><dt>Parcours</dt><dd class="todo">À compléter</dd></div>
+            <div><dt>Ambition pour le bar</dt><dd class="todo">À compléter</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide has-bg" data-name="presentation" data-n="3"><img class="bgph" src="salle.jpg" alt="" style="--pos:50% 62%"><div class="in">
+  <div class="head"><span class="num">3</span><h2>Présentation de l'entreprise</h2></div>
+  <div class="split">
+    <div class="prose">
+      <p class="lead">Un bar-restaurant américain au cœur de Sandy Shores, chaleureux, décontracté et typique de Blaine County.</p>
+      <p>Plus qu'un endroit où consommer : c'est surtout un lieu de rencontre, de détente, de divertissement et de partage.</p>
+      <p>Notre ambition : devenir un incontournable de la vie locale, pour les habitants comme pour les visiteurs de Los Santos, avec une entreprise dynamique, viable et pleinement intégrée au serveur.</p>
+    </div>
+    <div class="card">
+      <h3 class="sub">Nos valeurs</h3>
+      <ul class="dots">
+        <li>Professionnalisme et respect des clients</li>
+        <li>Esprit d'équipe et solidarité</li>
+        <li>Qualité du service</li>
+        <li>Ambiance conviviale</li>
+        <li>Respect du RolePlay</li>
+        <li>Développement économique de Blaine County</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide has-bg" data-name="services" data-n="4"><img class="bgph" src="salle.jpg" alt="" style="--pos:30% 30%"><div class="in">
+  <div class="head"><span class="num">4</span><h2>Nos services</h2></div>
+  <p class="lead">Le Yellow Jack propose plusieurs activités afin de diversifier ses revenus et d'attirer une clientèle régulière.</p>
+  <div class="cols">
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 3v18M17 21V3c-2 1.500-3 4-3 7.500h3"/></svg></span><h3>Restauration</h3><ul class="dots">
+      <li>Sandwichs</li><li>Hot-dogs</li><li>Frites et accompagnements</li></ul></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16l-8 9zM12 13v7M8 20h8M15 4l2-2"/></svg></span><h3>Bar</h3><ul class="dots">
+      <li>Boissons sans alcool</li><li>Sodas et jus</li><li>Cafés</li><li>Cocktails</li><li>Service au comptoir et en terrasse</li></ul></div>
+    <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></span><h3>Événementiel</h3><ul class="dots">
+      <li>Soirées à thème</li><li>Concerts et soirées musicales</li><li>Rassemblements automobiles</li><li>Rencontres entre entreprises</li><li>Privatisation de l'établissement</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.tree{display:grid}
+.tier{display:grid;gap:10px;padding:0 0 26px 24px;border-left:2px solid rgba(255,175,55,.35);position:relative}
+.tier:last-child{padding-bottom:0;border-left-color:transparent}
+.tier::before{content:"";position:absolute;left:-8px;top:1px;width:14px;height:14px;border-radius:50%;background:#fff3c2;box-shadow:0 0 0 3px rgba(255,175,55,.25),0 0 16px 3px var(--glow)}
+.tier .row{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<section class="slide has-bg" data-name="organigramme" data-n="5"><img class="bgph" src="facade.jpg" alt="" style="--pos:55% 20%"><div class="in">
+  <div class="head"><span class="num">5</span><h2>Organigramme et hiérarchie</h2></div>
+  <p class="lead">Une hiérarchie claire pour une bonne organisation. Choisissez un poste pour afficher ses missions.</p>
+  <div class="split" data-tabs>
+    <div class="tree" role="tablist" aria-label="Postes">
+      <div class="tier"><span class="tag">Direction générale</span><div class="row">
+        <button class="pick" role="tab" data-tab="pdg" aria-selected="true">Patron</button>
+        <button class="pick" role="tab" data-tab="adjoint">Co-patron</button></div></div>
+      <div class="tier"><span class="tag">Encadrement</span><div class="row">
+        <button class="pick" role="tab" data-tab="resp-etab">Responsable d'établissement</button>
+        <button class="pick" role="tab" data-tab="resp-event">Responsable événementiel</button></div></div>
+      <div class="tier"><span class="tag">Personnel</span><div class="row">
+        <button class="pick" role="tab" data-tab="barman">Barman</button>
+        <button class="pick" role="tab" data-tab="cuisinier">Cuisinier</button>
+        <button class="pick" role="tab" data-tab="serveur">Serveur</button>
+        <button class="pick" role="tab" data-tab="polyvalent">Employé polyvalent / Runneur</button></div></div>
+    </div>
+    <div class="panels">
+      <div class="card panel on" data-panel="pdg"><span class="tag">Direction générale</span><h3>Patron</h3><ul class="dots">
+        <li>Définit la stratégie de l'entreprise.</li><li>Gère les finances et les investissements.</li><li>Recrute les responsables.</li><li>Représente le Yellow Jack auprès des autres entreprises.</li><li>Prend les décisions importantes.</li></ul></div>
+      <div class="card panel" data-panel="adjoint"><span class="tag">Direction générale</span><h3>Co-patron</h3><ul class="dots">
+        <li>Assiste le patron.</li><li>Supervise le fonctionnement général.</li><li>Remplace le patron en son absence.</li><li>Contrôle les performances des équipes.</li></ul></div>
+      <div class="card panel" data-panel="resp-etab"><span class="tag">Encadrement</span><h3>Responsable d'établissement</h3><ul class="dots">
+        <li>Organise les journées de travail.</li><li>Gère les plannings.</li><li>Supervise les employés.</li><li>Vérifie les stocks.</li><li>S'assure de la qualité du service.</li></ul></div>
+      <div class="card panel" data-panel="resp-event"><span class="tag">Encadrement</span><h3>Responsable événementiel</h3><ul class="dots">
+        <li>Prépare les animations.</li><li>Organise les partenariats.</li><li>Gère les inscriptions aux événements.</li><li>Coordonne les soirées.</li></ul></div>
+      <div class="card panel" data-panel="barman"><span class="tag">Personnel</span><h3>Barman</h3><ul class="dots">
+        <li>Prépare les commandes.</li><li>Sert les boissons.</li><li>Gère les commandes clients.</li></ul></div>
+      <div class="card panel" data-panel="cuisinier"><span class="tag">Personnel</span><h3>Cuisinier</h3><ul class="dots">
+        <li>Prépare les repas.</li><li>Gère les ingrédients.</li></ul></div>
+      <div class="card panel" data-panel="serveur"><span class="tag">Personnel</span><h3>Serveur</h3><ul class="dots">
+        <li>Accueille les clients.</li><li>Présente la carte.</li><li>Prend les commandes.</li><li>Assure le service en salle.</li></ul></div>
+      <div class="card panel" data-panel="polyvalent"><span class="tag">Personnel</span><h3>Employé polyvalent / Runneur</h3><ul class="dots">
+        <li>Aide les différents services.</li><li>Participe au nettoyage.</li><li>Assure les tournées d'approvisionnement.</li><li>Récupère les matières premières et les marchandises.</li><li>Réapprovisionne les stocks de l'établissement.</li><li>Assiste les responsables.</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.dots.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 34px}
+@media (max-width:640px){.dots.two{grid-template-columns:1fr}}
+.nums{display:grid;gap:8px;counter-reset:n}
+.nums li{counter-increment:n;display:flex;gap:14px;align-items:baseline}
+.nums li::before{content:counter(n);font:800 20px/1 var(--display);color:var(--accent);min-width:16px;font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style>
+<section class="slide has-bg" data-name="quotidien" data-n="6"><img class="bgph" src="salle.jpg" alt="" style="--pos:70% 75%"><div class="in">
+  <div class="head"><span class="num">6</span><h2>Fonctionnement quotidien</h2></div>
+  <p class="lead">Une organisation professionnelle, du lever de rideau à la fermeture.</p>
+  <div class="card">
+    <ul class="dots two">
+      <li>Faire de nombreux /advert pour informer le serveur.</li>
+      <li>Accueil des clients.</li>
+      <li>Présenter les produits.</li>
+      <li>Garder le rythme sur la prise de commande.</li>
+      <li>Préparation des plats et boissons.</li>
+      <li>Encaissement.</li>
+      <li>Proposer des animations pour qu'il y ait une bonne ambiance.</li>
+      <li>Entretien régulier des locaux.</li>
+      <li>Vérification des stocks.</li>
+      <li>Comptabilisation des recettes.</li>
+      <li>Transmission d'un compte rendu au responsable.</li>
+      <li>Fermeture de l'établissement.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.hire{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;padding:0}
+.hire .col{padding:32px 40px 36px;display:grid;gap:18px;align-content:start}
+.hire .col+.col{border-left:1px solid rgba(255,190,90,.22)}
+.hire .intro{font-style:italic;color:#e6dfd0}
+.steps{display:grid;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 24px 60px;display:grid;gap:4px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-5px;width:38px;text-align:center;font:400 31px/1 var(--sign);color:var(--accent)}
+.steps li::after{content:"";position:absolute;left:18.500px;top:34px;bottom:6px;width:1px;background:rgba(255,190,90,.32)}
+.steps li:last-child::after{display:none}
+.steps strong{font:700 18px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:#ffe9c2}
+.steps p{font-size:16.500px;color:#ddd6ca}
+@media (max-width:760px){.hire{grid-template-columns:1fr}.hire .col{padding:26px 24px}.hire .col+.col{border-left:0;border-top:1px solid rgba(255,190,90,.22)}}
+</style>
+<section class="slide has-bg" data-name="recrutement" data-n="7"><img class="bgph" src="terrasse.jpg" alt="" style="--pos:20% 60%"><div class="in">
+  <div class="head"><span class="num">7</span><h2>Recrutement</h2></div>
+  <div class="card hire">
+    <div class="col">
+      <h3 class="sub">Le profil recherché</h3>
+      <p class="intro">Des personnes motivées, sérieuses et impliquées dans leur RolePlay.</p>
+      <ul class="dots">
+        <li>Comportement professionnel</li>
+        <li>Respect des clients et des collègues</li>
+        <li>Activité régulière</li>
+        <li>Travail en équipe</li>
+        <li>Respect de la hiérarchie</li>
+        <li>Capacité à proposer des scènes RP intéressantes</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="sub">La procédure</h3>
+      <ol class="steps">
+        <li><strong>Candidature</strong><p>Le candidat se présente auprès d'un responsable ou transmet une candidature.</p></li>
+        <li><strong>Entretien</strong><p>Un entretien permet d'évaluer sa motivation, sa disponibilité et sa connaissance du métier.</p></li>
+        <li><strong>Période d'essai</strong><p>Le candidat effectue plusieurs services sous supervision.</p></li>
+        <li><strong>Validation</strong><p>La direction valide son intégration définitive dans l'entreprise.</p></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ledger{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0}
+.ledger .col{padding:30px 38px 30px;display:grid;gap:10px;align-content:start}
+.ledger .col+.col{border-left:1px solid rgba(255,190,90,.22)}
+.ledger h3{display:flex;align-items:center;gap:14px;font:400 27px/1 var(--sign);text-transform:none;letter-spacing:.02em;margin-bottom:6px}
+.ledger .ico{width:38px;height:38px;border-radius:50%;box-shadow:none;color:var(--c);border-color:var(--c);background:none}
+.ledger .ico svg{filter:none;width:20px;height:20px}
+.ledger .col{--c:var(--ok)} .ledger .col+.col{--c:var(--ember)}
+.ledger h3{color:var(--c)}
+.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(255,205,140,.2);font-weight:500}
+.rows li:last-child{border-bottom:0}
+.rows li::after{content:var(--sign-mark);font:800 20px/1 var(--display);color:var(--c);opacity:.9}
+.ledger .col{--sign-mark:"+"} .ledger .col+.col{--sign-mark:"−"}
+.frules{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px 34px;counter-reset:f}
+.frules li{counter-increment:f;display:flex;gap:14px;align-items:baseline}
+.frules li::before{content:counter(f);font:800 22px/1 var(--display);color:var(--accent);min-width:14px}
+@media (max-width:680px){.ledger{grid-template-columns:1fr}.ledger .col{padding:24px}.ledger .col+.col{border-left:0;border-top:1px solid rgba(255,190,90,.22)}}
+</style>
+<section class="slide has-bg" data-name="finances" data-n="8"><img class="bgph" src="facade.jpg" alt="" style="--pos:70% 60%"><div class="in">
+  <div class="head"><span class="num">8</span><h2>Gestion financière</h2></div>
+  <div class="card ledger">
+    <div class="col">
+      <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M9 5h10v10"/></svg></span>Revenus</h3>
+      <ul class="rows"><li>Vente de produits</li><li>Privatisation</li><li>Prestations événementielles</li><li>Partenariats</li><li>Runs</li></ul>
+    </div>
+    <div class="col">
+      <h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 9v10H9"/></svg></span>Dépenses</h3>
+      <ul class="rows"><li>Approvisionnement</li><li>Salaires</li><li>Décoration d'instance, si nécessaire</li><li>Organisation des événements</li><li>Communication</li></ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3 class="sub">Règles financières</h3>
+    <ol class="frules">
+      <li>Toutes les recettes doivent être enregistrées.</li>
+      <li>Les dépenses professionnelles doivent être justifiées.</li>
+      <li>Aucun employé ne peut utiliser la caisse de l'entreprise à des fins personnelles.</li>
+      <li>Les responsables transmettent régulièrement un bilan à la direction.</li>
+      <li>Les bénéfices sont réinvestis en partie dans le développement de l'établissement.</li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.house{padding:34px 40px 34px;gap:26px}
+.rules{columns:2;column-gap:56px;column-rule:1px solid rgba(255,190,90,.22);counter-reset:r}
+.rules li{counter-increment:r;break-inside:avoid;display:flex;gap:16px;align-items:baseline;padding:9px 0;font-weight:500}
+.rules li::before{content:counter(r);font:400 25px/1 var(--sign);color:var(--accent);min-width:30px;text-align:right}
+.sanctions{border-top:1px solid rgba(255,190,90,.22);padding-top:22px;display:grid;gap:12px}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;counter-reset:s}
+.scale li{counter-increment:s;display:flex;gap:12px;align-items:baseline;padding:13px 18px;border-radius:3px;font-weight:700;background:rgba(255,185,58,var(--a));color:var(--ink)}
+.scale li::before{content:counter(s);font:800 20px/1 var(--display);opacity:.8}
+.scale li:nth-child(1){--a:.13}.scale li:nth-child(2){--a:.34}.scale li:nth-child(3){--a:1;color:var(--on-accent);box-shadow:0 0 26px rgba(255,175,55,.35)}
+@media (max-width:700px){.house{padding:26px 22px}.rules{columns:1}.scale{grid-template-columns:1fr}}
+</style>
+<section class="slide has-bg" data-name="reglement" data-n="9"><img class="bgph" src="salle.jpg" alt="" style="--pos:50% 20%"><div class="in">
+  <div class="head"><span class="num">9</span><h2>Règlement intérieur</h2></div>
+  <div class="card house">
+    <h3 class="sub">Les règles de la maison</h3>
+    <ol class="rules">
+      <li>Respecter les clients et les collègues.</li>
+      <li>Porter une tenue adaptée au travail.</li>
+      <li>Respecter les horaires convenus.</li>
+      <li>Ne pas abandonner son poste sans prévenir.</li>
+      <li>Ne pas consommer les stocks sans autorisation.</li>
+      <li>Respecter les décisions de la hiérarchie.</li>
+      <li>Garder une attitude professionnelle pendant le service.</li>
+      <li>Ne pas provoquer de conflits inutiles.</li>
+      <li>Préserver la réputation du Yellow Jack.</li>
+    </ol>
+    <div class="sanctions">
+      <span class="tag">Sanctions, selon la gravité des faits</span>
+      <ol class="scale"><li>Avertissement</li><li>Mise à pied RP</li><li>Licenciement</li></ol>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.evwrap{display:grid;gap:14px}
+.evstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.evstrip .pick{display:grid;gap:8px;align-content:start;padding:13px 13px 15px;font-size:14.5px;line-height:1.25}
+.evstrip .pick:hover{transform:translateY(-3px)}
+.evstrip .pick b{font:400 27px/1 var(--sign);color:var(--accent)}
+.evstrip .pick[aria-selected="true"] b{color:var(--on-accent)}
+.ev{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;padding:0}
+.evhead,.evprog{padding:34px 40px 36px;display:grid;gap:14px;align-content:start}
+.evprog{border-left:1px solid rgba(255,190,90,.22)}
+.ev h3{font:400 clamp(30px,3.8vw,46px)/1.05 var(--sign);text-transform:none;letter-spacing:.02em;text-shadow:0 0 26px rgba(255,165,50,.3)}
+.ev .concept{font-size:19px;font-style:italic;color:#e6dfd0}
+.goal{margin-top:12px;border-top:1px dashed rgba(255,205,140,.28);padding-top:16px;display:grid;gap:5px;font-weight:600;color:var(--accent)}
+@media (max-width:860px){.evstrip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px;overflow-x:auto;padding-bottom:6px}.ev{grid-template-columns:1fr}.evprog{border-left:0;border-top:1px solid rgba(255,190,90,.22)}.evhead,.evprog{padding:26px 24px}}
+</style>
+<section class="slide has-bg" data-name="evenements" data-n="10"><img class="bgph" src="terrasse.jpg" alt="" style="--pos:60% 72%"><div class="in">
+  <div class="head"><span class="num">10</span><h2>Programme événementiel</h2></div>
+  <p class="lead">Des événements réguliers pour dynamiser Sandy Shores. Sept formats sont prévus.</p>
+  <div class="evwrap" data-tabs>
+    <div class="evstrip" role="tablist" aria-label="Événements">
+      <button class="pick" role="tab" data-tab="ev1" aria-selected="true"><b>1</b>Yellow Jack Opening Night</button>
+      <button class="pick" role="tab" data-tab="ev2"><b>2</b>Bikers Meeting</button>
+      <button class="pick" role="tab" data-tab="ev3"><b>3</b>Yellow Jack Car Meet</button>
+      <button class="pick" role="tab" data-tab="ev4"><b>4</b>Country Night</button>
+      <button class="pick" role="tab" data-tab="ev5"><b>5</b>Yellow Jack Tournament</button>
+      <button class="pick" role="tab" data-tab="ev6"><b>6</b>Business Networking</button>
+      <button class="pick" role="tab" data-tab="ev7"><b>7</b>Grand BBQ de Sandy Shores</button>
+    </div>
+    <div class="panels">
+      <div class="card panel ev on" data-panel="ev1"><div class="evhead"><span class="tag">Événement 1</span><h3>Yellow Jack Opening Night</h3><p class="concept">Grande soirée d'ouverture officielle.</p><p class="goal"><span class="tag">Objectif</span>Faire connaître l'établissement.</p></div><div class="evprog"><span class="tag">Au programme</span><ul class="dots">
+        <li>Présentation de l'entreprise</li><li>Découverte de la carte</li><li>Musique et ambiance américaine</li><li>Offres promotionnelles</li><li>Discours du patron</li><li>Rencontre avec les entreprises locales</li></ul></div></div>
+      <div class="card panel ev" data-panel="ev2"><div class="evhead"><span class="tag">Événement 2</span><h3>Bikers Meeting</h3><p class="concept">Rassemblement de motards et passionnés de mécanique.</p><p class="goal"><span class="tag">Objectif</span>Créer un partenariat avec les groupes de motards.</p></div><div class="evprog"><span class="tag">Au programme</span><ul class="dots">
+        <li>Accueil des motards</li><li>Exposition des motos</li><li>Concours de la plus belle moto</li><li>Photos de groupe</li><li>Restauration sur place</li><li>Remise d'un prix au gagnant</li></ul></div></div>
+      <div class="card panel ev" data-panel="ev3"><div class="evhead"><span class="tag">Événement 3</span><h3>Yellow Jack Car Meet</h3><p class="concept">Grand rassemblement automobile.</p><p class="goal"><span class="tag">Objectif</span>Attirer les passionnés d'automobile.</p></div><div class="evprog"><span class="tag">Au programme</span><ul class="dots">
+        <li>Exposition de véhicules</li><li>Concours de personnalisation</li><li>Vote du public</li><li>Remise de récompenses</li><li>Animation musicale</li></ul></div></div>
+      <div class="card panel ev" data-panel="ev4"><div class="evhead"><span class="tag">Événement 4</span><h3>Country Night</h3><p class="concept">Soirée western et ambiance américaine.</p><p class="goal"><span class="tag">Objectif</span>Développer l'identité du Yellow Jack.</p></div><div class="evprog"><span class="tag">Au programme</span><ul class="dots">
+        <li>Décoration western</li><li>Tenues de cow-boy</li><li>Musique country</li><li>Concours de tenue</li><li>Jeux et animations RP</li><li>Menu spécial de la soirée</li></ul></div></div>
+      <div class="card panel ev" data-panel="ev5"><div class="evhead"><span class="tag">Événement 5</span><h3>Yellow Jack Tournament</h3><p class="concept">Tournoi de billard, fléchettes ou autre activité disponible sur le serveur.</p><p class="goal"><span class="tag">Objectif</span>Fidéliser les clients et créer de l'interaction.</p></div><div class="evprog"><span class="tag">Au programme</span><ul class="dots">
+        <li>Inscriptions</li><li>Tirage au sort</li><li>Matchs éliminatoires</li><li>Finale</li><li>Récompenses pour les gagnants</li></ul></div></div>
+      <div class="card panel ev" data-panel="ev6"><div class="evhead"><span class="tag">Événement 6</span><h3>Business Networking</h3><p class="concept">Rencontre entre les entreprises de Los Santos et Blaine County.</p><p class="goal"><span class="tag">Objectif</span>Développer le réseau professionnel du Yellow Jack.</p></div><div class="evprog"><span class="tag">Au programme</span><ul class="dots">
+        <li>Présentation des entreprises</li><li>Échanges commerciaux</li><li>Recherche de partenaires</li><li>Négociation de contrats</li><li>Buffet et boissons</li></ul></div></div>
+      <div class="card panel ev" data-panel="ev7"><div class="evhead"><span class="tag">Événement 7</span><h3>Grand BBQ de Sandy Shores</h3><p class="concept">Journée barbecue ouverte à tous les habitants.</p><p class="goal"><span class="tag">Objectif</span>Renforcer les relations avec la population locale.</p></div><div class="evprog"><span class="tag">Au programme</span><ul class="dots">
+        <li>Barbecue et restauration</li><li>Musique</li><li>Jeux communautaires</li><li>Concours de cuisine</li><li>Rencontre avec les habitants</li></ul></div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0}
+.q{padding:30px 40px 32px;display:grid;gap:14px;align-content:start}
+.q:nth-child(even){border-left:1px solid rgba(255,190,90,.22)}
+.q:nth-child(n+3){border-top:1px solid rgba(255,190,90,.22)}
+.qhead{display:flex;gap:16px;align-items:center}
+.qhead>div{display:grid;gap:5px}
+.q .ico{flex:none;width:48px;height:48px;border-radius:50%;background:none;box-shadow:none}
+.q h3{font:400 26px/1.05 var(--sign);text-transform:none;letter-spacing:.02em}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.names li{padding:6px 14px;border-radius:3px;border:1px solid rgba(255,190,90,.5);font-weight:600;font-size:15.500px;color:#ffe9c2}
+.names li.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 20px rgba(255,175,55,.3)}
+.q p{max-width:none;color:#ddd6ca}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}.q{padding:26px 24px}.q:nth-child(even){border-left:0}.q:nth-child(n+2){border-top:1px solid rgba(255,190,90,.22)}}
+</style>
+<section class="slide has-bg" data-name="partenariats" data-n="11"><img class="bgph" src="terrasse.jpg" alt="" style="--pos:85% 50%"><div class="in">
+  <div class="head"><span class="num">11</span><h2>Partenariats commerciaux</h2></div>
+  <div class="card pgrid">
+    <div class="q">
+      <div class="qhead"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14.500 5.500a4 4 0 0 0-5.300 5.300L3 17l4 4 6.200-6.200a4 4 0 0 0 5.300-5.300l-2.800 2.800-2.400-.6-.6-2.400z"/></svg></span><div><span class="tag">Rassemblements automobiles</span><h3>Mécaniciens</h3></div></div>
+      <ul class="names"><li class="main">Bayside</li><li>Benny's</li><li>LSC</li></ul>
+      <p>Le Bayside en priorité, pour faire vivre le nord. Selon les moyens, le Benny's et le LSC pourront aussi être contactés.</p>
+    </div>
+    <div class="q">
+      <div class="qhead"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a7.500 7.500 0 0 1 0 11"/></svg></span><div><span class="tag">Publicité</span><h3>Médias</h3></div></div>
+      <ul class="names"><li class="main">Weazel News</li><li>Notre propre réseau</li></ul>
+      <p>L'événementiel, c'est aussi du bouche-à-oreille !</p>
+    </div>
+    <div class="q">
+      <div class="qhead"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 3v18M17 21V3c-2 1.500-3 4-3 7.500h3"/></svg></span><div><span class="tag">Événements communs</span><h3>Autres restaurants</h3></div></div>
+      <ul class="names"><li>Renaissance</li><li>Horny's</li></ul>
+      <p>Si possible.</p>
+    </div>
+    <div class="q">
+      <div class="qhead"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V6l8-3v18M12 9h8v12M2 21h20M7.500 9v0M7.500 13v0M7.500 17v0M16 13v0M16 17v0"/></svg></span><div><span class="tag">Contrats commerciaux</span><h3>Entreprises locales</h3></div></div>
+      <p>Trouver des contrats avec un maximum d'entreprises, dans la limite du compte bancaire.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.comm{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:30px;align-items:start}
+.comm .intro{font-style:italic;color:#e6dfd0}
+.poster{position:relative;background:linear-gradient(160deg,#f1e0ba,#dcc28e);color:#2b1a0b;padding:38px 42px 32px;border-radius:3px;display:grid;gap:12px;box-shadow:0 34px 70px -26px #000,inset 0 0 70px rgba(120,70,20,.28);transform:rotate(-.7deg)}
+.poster::before{content:"";position:absolute;inset:11px;border:2px solid rgba(70,40,15,.6);outline:1px solid rgba(70,40,15,.35);outline-offset:3px;pointer-events:none}
+.poster>*{position:relative}
+.poster .tag{color:#6f4d27;text-align:center}
+.poster p{max-width:none;text-align:center;font-weight:500}
+.poster .shout{font:400 clamp(21px,2.5vw,29px)/1.2 var(--sign);color:#3a2110}
+.poster .cta{justify-self:center;margin-top:10px;background:#3a2110;color:#f6e7c4;box-shadow:none}
+.poster .cta:hover{box-shadow:0 8px 22px -8px #000}
+#annonce{display:grid;gap:12px}
+@media (max-width:820px){.comm{grid-template-columns:1fr}.poster{padding:30px 26px 26px}}
+</style>
+<section class="slide has-bg" data-name="communication" data-n="12"><img class="bgph" src="facade.jpg" alt="" style="--pos:45% 55%"><div class="in">
+  <div class="head"><span class="num">12</span><h2>Communication</h2></div>
+  <div class="comm">
+    <div class="card">
+      <h3 class="sub">Nos canaux</h3>
+      <p class="intro">Tous les moyens de communication disponibles sur le serveur.</p>
+      <ul class="dots">
+        <li>Annonces officielles</li>
+        <li>Posters en ville</li>
+        <li>Snapgram</li>
+        <li>Partenariats avec le Weazel News</li>
+        <li>Invitations personnalisées</li>
+      </ul>
+    </div>
+    <div class="poster">
+      <span class="tag">Exemple d'annonce officielle</span>
+      <div id="annonce">
+      <p class="shout">🤠 Habitants de Los Santos et de Blaine County !</p>
+      <p>🍻 Le Yellow Jack vous ouvre ses portes à Sandy Shores !</p>
+      <p>🌭 Venez découvrir notre établissement, profiter de notre restauration et participer à nos nombreux événements. 🎉</p>
+      <p>🏍️ Que vous soyez motard, mécanicien, entrepreneur ou simple habitant, vous êtes les bienvenus chez nous !</p>
+      <p class="shout">⭐ Yellow Jack Inn – Plus qu'un bar, une véritable famille. ⭐</p>
+    </div>
+      <button type="button" id="copy" class="cta">Copier l'annonce</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.evo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-top:8px}
+.step{--lv:.4;border-color:rgba(255,190,90,calc(var(--lv)*.6));transform-origin:50% 100%}
+.step::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;border-radius:5px 5px 0 0;background:var(--accent);opacity:var(--lv);box-shadow:0 0 calc(var(--lv)*26px) var(--glow)}
+.step:nth-child(2){--lv:.7;padding-bottom:74px}
+.step:nth-child(3){--lv:1;padding-bottom:120px;box-shadow:0 26px 60px -30px #000,0 -10px 50px -18px rgba(255,170,50,.35)}
+.step .sub{font-size:26px}
+.step:nth-child(-n+2) .sub::after{content:"→";float:right;font:800 24px/1 var(--display);color:var(--accent);opacity:.75}
+.js .slide.on .step{animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.js .slide.on .step:nth-child(1){animation-delay:.25s}
+.js .slide.on .step:nth-child(2){animation-delay:.6s}
+.js .slide.on .step:nth-child(3){animation-delay:.95s}
+@keyframes grow{from{opacity:0;transform:translateY(40px) scaleY(.7);filter:brightness(1.6)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:820px){.evo{grid-template-columns:1fr;align-items:stretch}.step:nth-child(n){padding-bottom:28px}.step .sub::after{display:none}}
+</style>
+<section class="slide has-bg" data-name="objectifs" data-n="13"><img class="bgph" src="terrasse.jpg" alt="" style="--pos:50% 35%"><div class="in">
+  <div class="head"><span class="num">13</span><h2>Objectifs de développement</h2></div>
+  <div class="evo">
+    <div class="card step">
+      <span class="tag">Étape 1</span>
+      <h3 class="sub">Court terme</h3>
+      <ul class="dots"><li>Constituer une équipe complète.</li> <li>Organiser l'ouverture officielle.</li> <li>Développer la clientèle.</li> <li>Mettre en place une carte attractive.</li></ul>
+    </div>
+    <div class="card step">
+      <span class="tag">Étape 2</span>
+      <h3 class="sub">Moyen terme</h3>
+      <ul class="dots"><li>Organiser des événements hebdomadaires.</li> <li>Obtenir des contrats commerciaux.</li> <li>Développer les partenariats.</li> <li>Augmenter le chiffre d'affaires.</li></ul>
+    </div>
+    <div class="card step">
+      <span class="tag">Étape 3</span>
+      <h3 class="sub">Long terme</h3>
+      <ul class="dots"><li>Devenir un établissement incontournable de Blaine County.</li> <li>Organiser de grands rassemblements.</li> <li>Développer une réputation reconnue dans toute la ville.</li> <li>Faire du Yellow Jack une entreprise durable.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.word{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;padding:0;overflow:hidden}
+.word::before{z-index:2}
+.word .pic{position:relative;min-height:440px;margin:0}
+.word .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 30%}
+.word .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(30,19,9,.96)),linear-gradient(0deg,rgba(10,6,3,.5),transparent 40%)}
+.word .col{padding:38px 44px 38px;display:grid;gap:15px;align-content:center}
+.word .quote{font:400 110px/.55 var(--sign);color:var(--accent);height:42px;text-shadow:0 0 26px rgba(255,165,50,.4)}
+.word .lead{font-size:21px;line-height:1.4}
+.word p{max-width:none}
+.welcome{font:400 clamp(25px,3vw,36px)/1.1 var(--sign);color:var(--accent);text-shadow:0 0 24px rgba(255,165,50,.35);margin-top:6px}
+.signature{display:flex;gap:20px;align-items:center;border-top:1px dashed rgba(255,205,140,.28);padding-top:18px;margin-top:8px}
+.signature img{width:118px;height:auto;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.8))}
+.signature div{display:grid;gap:3px}
+.who-signs{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14.500px;color:#ffe9c2}
+.where{color:var(--muted);font-size:15.500px}
+.saying{font-style:italic;color:#e6dfd0}
+@media (max-width:820px){.word{grid-template-columns:1fr}.word .pic{min-height:280px}.word .pic::after{background:linear-gradient(0deg,rgba(30,19,9,.96),transparent 50%)}.word .col{padding:28px 26px 30px}}
+</style>
+<section class="slide has-bg" data-name="direction" data-n="14"><img class="bgph" src="facade.jpg" alt="" style="--pos:20% 30%"><div class="in">
+  <div class="head"><span class="num">14</span><h2>Mot de la direction</h2></div>
+  <div class="card word">
+    <figure class="pic"><img src="duo.jpg" alt="Le patron et la co-patronne assis sur un canapé de la terrasse enneigée du Yellow Jack, en gilets aux couleurs du bar"></figure>
+    <div class="col">
+      <span class="quote" aria-hidden="true">“</span>
+      <p class="lead">Le Yellow Jack repose avant tout sur l'investissement de ses membres.</p>
+      <p>Nous cherchons plus que des employés : des personnes qui font vivre l'entreprise, créent des interactions et de belles histoires en ville.</p>
+      <p>Notre ambition : un établissement réaliste, organisé et accessible à tous.</p>
+      <p class="welcome">Bienvenue au Yellow Jack Inn.</p>
+      <div class="signature">
+        <img src="logo.png" alt="">
+        <div>
+          <p class="who-signs">La direction du Yellow Jack</p>
+          <p class="where">Blaine County, Sandy Shores</p>
+          <p class="saying">« Plus qu'un bar, une véritable famille. »</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var stage=document.getElementById('stage'),sweep=document.getElementById('sweep'),segs=document.getElementById('tabs');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('.seg'));
+  var names=slides.map(function(s){return s.dataset.name});
+  var prev=document.getElementById('prev'),next=document.getElementById('next');
+  var now=document.getElementById('now'),pos=document.getElementById('pos');
+  var cur=0;
+
+  function two(n){return (n<10?'0':'')+n}
+  function mark(){
+    tabs.forEach(function(x,i){
+      x.setAttribute('aria-selected',i===cur?'true':'false');
+      x.classList.toggle('done',i<cur);
+    });
+    now.textContent='';
+    if(cur>0){var b=document.createElement('b');b.textContent=two(cur);now.appendChild(b)}
+    now.appendChild(document.createTextNode(tabs[cur].dataset.label));
+    pos.textContent=two(cur+1)+' / '+two(slides.length);
+    prev.disabled=cur===0;next.disabled=cur===slides.length-1;
+  }
+  function go(n){
+    if(n<0||n>=slides.length||n===cur){return}
+    var back=n<cur;
+    slides[cur].classList.remove('on');
+    cur=n;
+    stage.dataset.dir=segs.dataset.dir=back?'back':'fwd';
+    slides[cur].classList.add('on');
+    slides[cur].scrollTop=0;
+    sweep.className='sweep';void sweep.offsetWidth;
+    sweep.className='sweep go'+(back?' back':'');
+    mark();
+    try{history.replaceState(null,'','#'+names[cur])}catch(e){}
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){go(names.indexOf(b.dataset.go))});
+  });
+  prev.addEventListener('click',function(){go(cur-1)});
+  next.addEventListener('click',function(){go(cur+1)});
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey){return}
+    if(e.key==='ArrowRight'||e.key==='PageDown'){go(cur+1);e.preventDefault()}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1);e.preventDefault()}
+    else if(e.key==='Home'){go(0)}
+    else if(e.key==='End'){go(slides.length-1)}
+  });
+  var sx=0,sy=0;
+  stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>70&&Math.abs(dy)<50){go(cur+(dx<0?1:-1))}
+  },{passive:true});
+  function fromHash(){
+    var i=names.indexOf(location.hash.replace('#',''));
+    if(i>=0){go(i)}
+  }
+  window.addEventListener('hashchange',fromHash);
+  mark();fromHash();
+
+  // Plein écran
+  var full=document.getElementById('full'),root=document.documentElement;
+  if(!root.requestFullscreen){full.hidden=true}
+  full.addEventListener('click',function(){
+    try{
+      var r=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();
+      if(r&&r.catch){r.catch(function(){})}
+    }catch(e){}
+  });
+
+  // Halo qui suit le curseur sur les panneaux
+  var lit=null;
+  document.addEventListener('pointermove',function(e){
+    var c=e.target.closest?e.target.closest('.card'):null;
+    if(lit&&lit!==c){lit.style.removeProperty('--cx');lit.style.removeProperty('--cy')}
+    lit=c;
+    if(c){var r=c.getBoundingClientRect();c.style.setProperty('--cx',(e.clientX-r.left)+'px');c.style.setProperty('--cy',(e.clientY-r.top)+'px')}
+  });
+
+  // Braises qui montent
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv=document.getElementById('embers'),cx=cv.getContext('2d'),W=0,H=0,em=[],last=0;
+  function size(){
+    var d=Math.min(window.devicePixelRatio||1,2);
+    W=stage.clientWidth;H=stage.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  }
+  function spawn(any){return {x:Math.random()*W,y:any?Math.random()*H:H+10,r:.6+Math.random()*1.6,v:12+Math.random()*26,w:Math.random()*6.28,s:.6+Math.random()*1.4,life:0,max:6+Math.random()*9}}
+  function embers(t){
+    var dt=Math.min((t-last)/1000,.05);last=t;
+    cx.clearRect(0,0,W,H);
+    for(var k=0;k<em.length;k++){
+      var e=em[k];
+      e.life+=dt;e.y-=e.v*dt;e.x+=Math.sin(e.w+t*.001*e.s)*14*dt;
+      if(e.y<-10||e.life>e.max){em[k]=spawn(false);continue}
+      var a=Math.sin(Math.min(e.life/e.max,1)*3.1416)*(.5+.5*Math.sin(t*.006*e.s+e.w));
+      cx.globalAlpha=a*.16;cx.fillStyle='#ff9a2e';cx.beginPath();cx.arc(e.x,e.y,e.r*4,0,6.283);cx.fill();
+      cx.globalAlpha=a*.85;cx.fillStyle='#ffd9a0';cx.beginPath();cx.arc(e.x,e.y,e.r,0,6.283);cx.fill();
+    }
+    requestAnimationFrame(embers);
+  }
+  if(!still){
+    size();for(var q=0;q<34;q++){em.push(spawn(true))}
+    window.addEventListener('resize',size);
+    requestAnimationFrame(function(t){last=t;embers(t)});
+  }
+
+  // Sous-onglets (organigramme, service, événements)
+  document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var ts=box.querySelectorAll('[data-tab]'),ps=box.querySelectorAll('[data-panel]');
+    ts.forEach(function(t){
+      t.addEventListener('click',function(){
+        ts.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false')});
+        ps.forEach(function(p){p.classList.toggle('on',p.dataset.panel===t.dataset.tab)});
+      });
+    });
+  });
+
+  // Copier l'annonce
+  var copy=document.getElementById('copy');
+  copy.addEventListener('click',function(){
+    var text=Array.prototype.map.call(document.querySelectorAll('#annonce p'),function(p){return p.textContent.trim()}).join('\n\n');
+    var done=function(ok){copy.textContent=ok?'Annonce copiée':'Copie impossible, sélectionnez le texte';setTimeout(function(){copy.textContent="Copier l'annonce"},2200)};
+    try{navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+})();
+</script>
+</body>
+</html>
