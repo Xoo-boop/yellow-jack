@@ -470,6 +470,8 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
 .rows li:last-child{border-bottom:0}
 .rows li::after{content:var(--sign-mark);font:800 20px/1 var(--display);color:var(--c);opacity:.9}
 .ledger .col{--sign-mark:"+"} .ledger .col+.col{--sign-mark:"−"}
+.fsite{max-width:none;border-top:1px dashed rgba(255,205,140,.28);padding-top:16px}
+.fsite strong{color:var(--accent)}
 .frules{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px 34px;counter-reset:f}
 .frules li{counter-increment:f;display:flex;gap:14px;align-items:baseline}
 .frules li::before{content:counter(f);font:800 22px/1 var(--display);color:var(--accent);min-width:14px}
@@ -496,6 +498,7 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
       <li>Les responsables transmettent régulièrement un bilan à la direction.</li>
       <li>Les bénéfices sont réinvestis en partie dans le développement de l'établissement.</li>
     </ol>
+    <p class="fsite"><strong>Suivi des finances :</strong> un site dédié sera développé en conséquence, pour suivre les recettes, les dépenses et les bilans.</p>
   </div>
 </div></section>
 
