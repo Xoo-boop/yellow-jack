@@ -73,8 +73,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button class="seg" role="tab" data-go="accueil" data-label="Accueil" aria-label="Accueil" aria-selected="true"><span class="lbl">Accueil</span></button>
     <button class="seg" role="tab" data-go="patron" data-label="Le patron" aria-label="1. Le patron"><span class="lbl">1. Le patron</span></button>
     <button class="seg" role="tab" data-go="copatron" data-label="La co-patronne" aria-label="2. La co-patronne"><span class="lbl">2. La co-patronne</span></button>
-    <button class="seg" role="tab" data-go="motivations" data-label="Motivations" aria-label="3. Motivations"><span class="lbl">3. Motivations</span></button>
-    <button class="seg" role="tab" data-go="presentation" data-label="Présentation" aria-label="4. Présentation"><span class="lbl">4. Présentation</span></button>
+    <button class="seg" role="tab" data-go="presentation" data-label="Présentation" aria-label="3. Présentation"><span class="lbl">3. Présentation</span></button>
+    <button class="seg" role="tab" data-go="motivations" data-label="Motivations" aria-label="4. Motivations"><span class="lbl">4. Motivations</span></button>
     <button class="seg" role="tab" data-go="services" data-label="Nos services" aria-label="5. Nos services"><span class="lbl">5. Nos services</span></button>
     <button class="seg" role="tab" data-go="organigramme" data-label="Organigramme" aria-label="6. Organigramme"><span class="lbl">6. Organigramme</span></button>
     <button class="seg" role="tab" data-go="quotidien" data-label="Fonctionnement quotidien" aria-label="7. Fonctionnement quotidien"><span class="lbl">7. Fonctionnement quotidien</span></button>
@@ -286,32 +286,8 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
   </div>
 </div></section>
 
-<style>
-.moti{padding:0;gap:0}
-.moti .intro{padding:32px 40px 28px;font-size:21px;line-height:1.45;font-weight:500;max-width:none;border-bottom:1px solid rgba(255,190,90,.22)}
-.moti .intro strong{color:var(--accent)}
-.moti ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:m}
-.moti li{counter-increment:m;padding:28px 34px 34px;display:grid;gap:10px;align-content:start}
-.moti li+li{border-left:1px solid rgba(255,190,90,.22)}
-.moti li::before{content:counter(m);font:400 44px/1 var(--sign);color:var(--accent);text-shadow:0 0 24px rgba(255,165,50,.35)}
-.moti h3{font:400 23px/1.15 var(--sign);text-transform:none;letter-spacing:.02em}
-.moti li p{color:#ddd6ca}
-@media (max-width:820px){.moti ol{grid-template-columns:1fr}.moti li+li{border-left:0;border-top:1px solid rgba(255,190,90,.22)}.moti .intro,.moti li{padding:24px}}
-</style>
-<section class="slide has-bg" data-name="motivations" data-n="3"><img class="bgph" src="duo.jpg" alt="" style="--pos:50% 22%"><div class="in">
-  <div class="head"><span class="num">3</span><h2>Motivations</h2></div>
-  <div class="card moti">
-    <p class="intro">Derrière cette reprise, il y a un <strong>MC</strong>. Le patron et la co-patronne font partie du même club de motards, et c'est lui qui donne son âme au projet.</p>
-    <ol>
-      <li><h3>Un lore qui colle au lieu</h3><p>Un bar de bord de route à Sandy Shores, des motos garées devant, un club qui tient le comptoir : l'histoire du MC et celle du Yellow Jack vont naturellement ensemble.</p></li>
-      <li><h3>Des tensions et des rivalités</h3><p>Par son influence dans l'illégal, le MC veut créer des tensions et des rivalités entre les entreprises, pour donner du jeu et des histoires à toute la ville.</p></li>
-      <li><h3>Effacer la frontière légal / illégal</h3><p>Le bar devient un terrain commun : civils, entreprises et groupes illégaux, tout le monde peut prendre part au projet.</p></li>
-    </ol>
-  </div>
-</div></section>
-
-<section class="slide has-bg" data-name="presentation" data-n="4"><img class="bgph" src="salle.jpg" alt="" style="--pos:50% 62%"><div class="in">
-  <div class="head"><span class="num">4</span><h2>Présentation de l'entreprise</h2></div>
+<section class="slide has-bg" data-name="presentation" data-n="3"><img class="bgph" src="salle.jpg" alt="" style="--pos:50% 62%"><div class="in">
+  <div class="head"><span class="num">3</span><h2>Présentation de l'entreprise</h2></div>
   <div class="split">
     <div class="prose">
       <p class="lead">Un bar-restaurant américain au cœur de Sandy Shores, chaleureux, décontracté et typique de Blaine County.</p>
@@ -329,6 +305,30 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
         <li>Développement économique de Blaine County</li>
       </ul>
     </div>
+  </div>
+</div></section>
+
+<style>
+.moti{padding:0;gap:0}
+.moti .intro{padding:32px 40px 28px;font-size:21px;line-height:1.45;font-weight:500;max-width:none;border-bottom:1px solid rgba(255,190,90,.22)}
+.moti .intro strong{color:var(--accent)}
+.moti ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:m}
+.moti li{counter-increment:m;padding:28px 34px 34px;display:grid;gap:10px;align-content:start}
+.moti li+li{border-left:1px solid rgba(255,190,90,.22)}
+.moti li::before{content:counter(m);font:400 44px/1 var(--sign);color:var(--accent);text-shadow:0 0 24px rgba(255,165,50,.35)}
+.moti h3{font:400 23px/1.15 var(--sign);text-transform:none;letter-spacing:.02em}
+.moti li p{color:#ddd6ca}
+@media (max-width:820px){.moti ol{grid-template-columns:1fr}.moti li+li{border-left:0;border-top:1px solid rgba(255,190,90,.22)}.moti .intro,.moti li{padding:24px}}
+</style>
+<section class="slide has-bg" data-name="motivations" data-n="4"><img class="bgph" src="duo.jpg" alt="" style="--pos:50% 22%"><div class="in">
+  <div class="head"><span class="num">4</span><h2>Motivations</h2></div>
+  <div class="card moti">
+    <p class="intro">Derrière cette reprise, il y a un <strong>MC</strong>. Le patron et la co-patronne font partie du même club de motards, et c'est lui qui donne son âme au projet.</p>
+    <ol>
+      <li><h3>Un lore qui colle au lieu</h3><p>Un bar de bord de route à Sandy Shores, des motos garées devant, un club qui tient le comptoir : l'histoire du MC et celle du Yellow Jack vont naturellement ensemble.</p></li>
+      <li><h3>Des tensions et des rivalités</h3><p>Par son influence dans l'illégal, le MC veut créer des tensions et des rivalités entre les entreprises, pour donner du jeu et des histoires à toute la ville.</p></li>
+      <li><h3>Effacer la frontière légal / illégal</h3><p>Le bar devient un terrain commun : civils, entreprises et groupes illégaux, tout le monde peut prendre part au projet.</p></li>
+    </ol>
   </div>
 </div></section>
 
