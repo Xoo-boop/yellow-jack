@@ -345,46 +345,42 @@ linear-gradient(180deg,rgba(46,29,14,.86),rgba(22,14,7,.92))}
 </div></section>
 
 <style>
-.tree{display:grid}
-.tier{display:grid;gap:10px;padding:0 0 26px 24px;border-left:2px solid rgba(255,175,55,.35);position:relative}
-.tier:last-child{padding-bottom:0;border-left-color:transparent}
-.tier::before{content:"";position:absolute;left:-8px;top:1px;width:14px;height:14px;border-radius:50%;background:#fff3c2;box-shadow:0 0 0 3px rgba(255,175,55,.25),0 0 16px 3px var(--glow)}
-.tier .row{display:flex;flex-wrap:wrap;gap:8px}
+.org{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;padding:0}
+.orgtree{padding:32px 18px 30px;display:grid;justify-items:center;align-content:center}
+.lvl{display:grid;justify-items:center;gap:10px;position:relative;padding-top:34px;width:100%}
+.lvl.top{padding-top:0}
+.lvl:not(.top)::before{content:"";position:absolute;top:4px;left:50%;width:1px;height:26px;background:rgba(255,190,90,.5)}
+.lvl .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 9px;position:relative;padding-top:16px}
+.lvl .row::before{content:"";position:absolute;top:0;left:14%;right:14%;height:1px;background:rgba(255,190,90,.4)}
+.node{position:relative;border:1px solid rgba(255,190,90,.4);background:rgba(0,0,0,.28);border-radius:4px;padding:10px 12px;font-weight:600;font-size:15px;color:#ffe9c2;transition:background .3s,box-shadow .3s,border-color .3s,color .3s,transform .3s}
+.node::before{content:"";position:absolute;left:50%;top:-17px;width:1px;height:16px;background:rgba(255,190,90,.4)}
+.node:hover{border-color:var(--accent);transform:translateY(-2px)}
+.node[aria-selected="true"]{background:linear-gradient(180deg,#ffd84d,var(--accent));border-color:#ffe07a;color:var(--on-accent);box-shadow:0 0 26px var(--glow)}
+.lvl.top .node{font:400 22px/1 var(--sign);letter-spacing:.03em;padding:13px 22px 12px}
+.orghint{margin-top:22px;text-align:center}
+.orgdetail{border-left:1px solid rgba(255,190,90,.22);padding:36px 40px 38px;display:grid;align-content:center}
+.orgdetail .panel{display:grid;gap:14px;align-content:start}
+.orgdetail h3{font:400 30px/1.1 var(--sign);text-transform:none;letter-spacing:.02em;color:var(--accent);text-shadow:0 0 22px rgba(255,165,50,.3)}
+@media (max-width:820px){.org{grid-template-columns:1fr}.orgdetail{border-left:0;border-top:1px solid rgba(255,190,90,.22);padding:26px 24px}.orgtree{padding:26px 16px}}
 </style>
 <section class="slide has-bg" data-name="organigramme" data-n="6"><img class="bgph" src="facade.jpg" alt="" style="--pos:55% 20%"><div class="in">
   <div class="head"><span class="num">6</span><h2>Organigramme et hiérarchie</h2></div>
-  <p class="lead">Une hiérarchie claire pour une bonne organisation. Choisissez un poste pour afficher ses missions.</p>
-  <div class="split" data-tabs>
-    <div class="tree" role="tablist" aria-label="Postes">
-      <div class="tier"><span class="tag">Direction générale</span><div class="row">
-        <button class="pick" role="tab" data-tab="pdg" aria-selected="true">Patron</button>
-        <button class="pick" role="tab" data-tab="adjoint">Co-patron</button></div></div>
-      <div class="tier"><span class="tag">Encadrement</span><div class="row">
-        <button class="pick" role="tab" data-tab="resp-etab">Responsable d'établissement</button>
-        <button class="pick" role="tab" data-tab="resp-event">Responsable événementiel</button></div></div>
-      <div class="tier"><span class="tag">Personnel</span><div class="row">
-        <button class="pick" role="tab" data-tab="barman">Barman</button>
-        <button class="pick" role="tab" data-tab="cuisinier">Cuisinier</button>
-        <button class="pick" role="tab" data-tab="serveur">Serveur</button>
-        <button class="pick" role="tab" data-tab="polyvalent">Employé polyvalent / Runneur</button></div></div>
+  <div class="card org" data-tabs>
+    <div class="orgtree" role="tablist" aria-label="Postes">
+      <div class="lvl top"><span class="tag">Direction générale</span><div class="row"><button class="node" role="tab" data-tab="pdg" aria-selected="true">Patron</button><button class="node" role="tab" data-tab="adjoint">Co-patron</button></div></div>
+      <div class="lvl"><span class="tag">Encadrement</span><div class="row"><button class="node" role="tab" data-tab="resp-etab">Responsable d'établissement</button><button class="node" role="tab" data-tab="resp-event">Responsable événementiel</button></div></div>
+      <div class="lvl"><span class="tag">Personnel</span><div class="row"><button class="node" role="tab" data-tab="barman">Barman</button><button class="node" role="tab" data-tab="cuisinier">Cuisinier</button><button class="node" role="tab" data-tab="serveur">Serveur</button><button class="node" role="tab" data-tab="polyvalent">Employé polyvalent / Runneur</button></div></div>
+      <p class="note orghint">Cliquez sur un poste pour afficher ses missions.</p>
     </div>
-    <div class="panels">
-      <div class="card panel on" data-panel="pdg"><span class="tag">Direction générale</span><h3>Patron</h3><ul class="dots">
-        <li>Définit la stratégie de l'entreprise.</li><li>Gère les finances et les investissements.</li><li>Recrute les responsables.</li><li>Représente le Yellow Jack auprès des autres entreprises.</li><li>Prend les décisions importantes.</li></ul></div>
-      <div class="card panel" data-panel="adjoint"><span class="tag">Direction générale</span><h3>Co-patron</h3><ul class="dots">
-        <li>Assiste le patron.</li><li>Supervise le fonctionnement général.</li><li>Remplace le patron en son absence.</li><li>Contrôle les performances des équipes.</li></ul></div>
-      <div class="card panel" data-panel="resp-etab"><span class="tag">Encadrement</span><h3>Responsable d'établissement</h3><ul class="dots">
-        <li>Organise les journées de travail.</li><li>Gère les plannings.</li><li>Supervise les employés.</li><li>Vérifie les stocks.</li><li>S'assure de la qualité du service.</li></ul></div>
-      <div class="card panel" data-panel="resp-event"><span class="tag">Encadrement</span><h3>Responsable événementiel</h3><ul class="dots">
-        <li>Prépare les animations.</li><li>Organise les partenariats.</li><li>Gère les inscriptions aux événements.</li><li>Coordonne les soirées.</li></ul></div>
-      <div class="card panel" data-panel="barman"><span class="tag">Personnel</span><h3>Barman</h3><ul class="dots">
-        <li>Prépare les commandes.</li><li>Sert les boissons.</li><li>Gère les commandes clients.</li></ul></div>
-      <div class="card panel" data-panel="cuisinier"><span class="tag">Personnel</span><h3>Cuisinier</h3><ul class="dots">
-        <li>Prépare les repas.</li><li>Gère les ingrédients.</li></ul></div>
-      <div class="card panel" data-panel="serveur"><span class="tag">Personnel</span><h3>Serveur</h3><ul class="dots">
-        <li>Accueille les clients.</li><li>Présente la carte.</li><li>Prend les commandes.</li><li>Assure le service en salle.</li></ul></div>
-      <div class="card panel" data-panel="polyvalent"><span class="tag">Personnel</span><h3>Employé polyvalent / Runneur</h3><ul class="dots">
-        <li>Aide les différents services.</li><li>Participe au nettoyage.</li><li>Assure les tournées d'approvisionnement.</li><li>Récupère les matières premières et les marchandises.</li><li>Réapprovisionne les stocks de l'établissement.</li><li>Assiste les responsables.</li></ul></div>
+    <div class="orgdetail">
+      <div class="panel on" data-panel="pdg"><span class="tag">Direction générale</span><h3>Patron</h3><ul class="dots"><li>Définit la stratégie de l'entreprise.</li><li>Gère les finances et les investissements.</li><li>Recrute les responsables.</li><li>Représente le Yellow Jack auprès des autres entreprises.</li><li>Prend les décisions importantes.</li></ul></div>
+      <div class="panel" data-panel="adjoint"><span class="tag">Direction générale</span><h3>Co-patron</h3><ul class="dots"><li>Assiste le patron.</li><li>Supervise le fonctionnement général.</li><li>Remplace le patron en son absence.</li><li>Contrôle les performances des équipes.</li></ul></div>
+      <div class="panel" data-panel="resp-etab"><span class="tag">Encadrement</span><h3>Responsable d'établissement</h3><ul class="dots"><li>Organise les journées de travail.</li><li>Gère les plannings.</li><li>Supervise les employés.</li><li>Vérifie les stocks.</li><li>S'assure de la qualité du service.</li></ul></div>
+      <div class="panel" data-panel="resp-event"><span class="tag">Encadrement</span><h3>Responsable événementiel</h3><ul class="dots"><li>Prépare les animations.</li><li>Organise les partenariats.</li><li>Gère les inscriptions aux événements.</li><li>Coordonne les soirées.</li></ul></div>
+      <div class="panel" data-panel="barman"><span class="tag">Personnel</span><h3>Barman</h3><ul class="dots"><li>Prépare les commandes.</li><li>Sert les boissons.</li><li>Gère les commandes clients.</li></ul></div>
+      <div class="panel" data-panel="cuisinier"><span class="tag">Personnel</span><h3>Cuisinier</h3><ul class="dots"><li>Prépare les repas.</li><li>Gère les ingrédients.</li></ul></div>
+      <div class="panel" data-panel="serveur"><span class="tag">Personnel</span><h3>Serveur</h3><ul class="dots"><li>Accueille les clients.</li><li>Présente la carte.</li><li>Prend les commandes.</li><li>Assure le service en salle.</li></ul></div>
+      <div class="panel" data-panel="polyvalent"><span class="tag">Personnel</span><h3>Employé polyvalent / Runneur</h3><ul class="dots"><li>Aide les différents services.</li><li>Participe au nettoyage.</li><li>Assure les tournées d'approvisionnement.</li><li>Récupère les matières premières et les marchandises.</li><li>Réapprovisionne les stocks de l'établissement.</li><li>Assiste les responsables.</li></ul></div>
     </div>
   </div>
 </div></section>
